@@ -1,5 +1,5 @@
 import { theme } from "antd";
-import type { PageShellProps } from "../ui-contract";
+import type { PageShellProps } from "../../src/login/ui-contract";
 import "./shell.css";
 
 export function PageShell(props: PageShellProps) {

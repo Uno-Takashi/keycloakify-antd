@@ -1,5 +1,5 @@
 import { Button as AntButton, Dropdown } from "antd";
-import type { LocaleMenuProps } from "../ui-contract";
+import type { LocaleMenuProps } from "../../src/login/ui-contract";
 import { Icon } from "./Icon";
 
 export function LocaleMenu(props: LocaleMenuProps) {

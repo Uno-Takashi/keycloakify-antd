@@ -22,7 +22,7 @@ import {
     UserOutlined
 } from "@ant-design/icons";
 import type { ComponentType, CSSProperties } from "react";
-import type { IconName, IconProps } from "../ui-contract";
+import type { IconName, IconProps } from "../../src/login/ui-contract";
 
 const icons: Record<IconName, ComponentType<{ style?: CSSProperties; "aria-hidden"?: boolean }>> = {
     check: CheckOutlined,

@@ -1,5 +1,5 @@
 import { Card as AntCard, Divider as AntDivider, Flex, theme } from "antd";
-import type { CardProps, DividerProps, Gap, StackProps } from "../ui-contract";
+import type { CardProps, DividerProps, Gap, StackProps } from "../../src/login/ui-contract";
 
 export function Card(props: CardProps) {
     const { children, footer } = props;
