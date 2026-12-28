@@ -100,6 +100,15 @@ body {
     padding-inline-start: 1.5em;
 }
 
+/* Two classes and the element: Ant Design's typography styles lists with one class and an element. */
+ol.kc-list.kc-list--plain,
+ul.kc-list.kc-list--plain,
+.kc-list.kc-list--plain > li {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    list-style: none;
+}
+
 .kc-list > li + li {
     margin-top: 8px;
 }

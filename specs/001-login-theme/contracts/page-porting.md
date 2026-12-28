@@ -1,7 +1,7 @@
 # Contract: how a login page is written
 
 Every page of the login theme lives in `src/login/pages/<Name>.tsx` and replaces the page of the same name in
-Keycloakify's default theme (`node_modules/keycloakify/src/login/pages/<Name>.tsx`, the *original*). The pages are
+Keycloakify's default theme (`node_modules/keycloakify/src/login/pages/<Name>.tsx`, the _original_). The pages are
 shared, byte for byte, by every theme of this family; only `src/login/ui/` differs between component libraries.
 
 ## What a page may import
@@ -9,7 +9,7 @@ shared, byte for byte, by every theme of this family; only `src/login/ui/` diffe
 - `../ui` — the components of the UI contract (`src/login/ui-contract.ts`). This is the only source of visual
   components. A page never imports the component library, never writes a `className` of the library, and has no
   stylesheet of its own.
-- `./PageProps`, `../components/*`, `../UserProfileFormFieldsProps`.
+- `./PageProps`, `../components/*`, `../UserProfileFormFieldsProps`, and types from `../ui-contract`.
 - From Keycloakify: `keycloakify/lib/kcSanitize`, the `use...Script` hooks next to the original page
   (`keycloakify/login/pages/<Name>.useScript`), `keycloakify/tools/*` helpers the original uses, and types.
 - `react`.

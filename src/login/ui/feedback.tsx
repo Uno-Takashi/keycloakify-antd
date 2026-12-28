@@ -2,9 +2,13 @@ import { Alert as AntAlert, Flex, Spin } from "antd";
 import type { AlertProps, SpinnerProps } from "../ui-contract";
 
 export function Alert(props: AlertProps) {
-    const { id, tone, children } = props;
+    const { id, tone, title, children } = props;
 
-    return <AntAlert id={id} type={tone} showIcon title={children} />;
+    if (title === undefined) {
+        return <AntAlert id={id} type={tone} showIcon title={children} />;
+    }
+
+    return <AntAlert id={id} type={tone} showIcon title={title} description={children} />;
 }
 
 export function Spinner(props: SpinnerProps) {

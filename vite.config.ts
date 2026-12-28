@@ -1,7 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { keycloakify } from "keycloakify/vite-plugin";
 import { defineConfig } from "vite";
-import { settingNames } from "./src/login/settings";
+import { settingNames } from "./src/login/settings.ts";
 
 // https://vite.dev/config/
 export default defineConfig({

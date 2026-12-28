@@ -1,4 +1,5 @@
 import {
+    ApartmentOutlined,
     CheckOutlined,
     CloseOutlined,
     CopyOutlined,
@@ -38,6 +39,7 @@ const icons: Record<IconName, ComponentType<{ style?: CSSProperties; "aria-hidde
     lock: LockOutlined,
     mail: MailOutlined,
     moon: MoonOutlined,
+    organization: ApartmentOutlined,
     phone: MobileOutlined,
     print: PrinterOutlined,
     restart: UndoOutlined,

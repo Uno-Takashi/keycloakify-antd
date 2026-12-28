@@ -24,5 +24,20 @@
         "import/no-unassigned-import": ["error", { "allow": ["**/*.css"] }],
         "jsx-a11y/no-autofocus": "off"
     },
-    "ignorePatterns": ["dist", "dist_keycloak", "storybook-static", "src/kc.gen.tsx", "tests/tmp"]
+    "overrides": [
+        {
+            // Steps of a test, and waiting for a server, happen one after the other.
+            "files": ["tests/**", "scripts/**"],
+            "rules": { "no-await-in-loop": "off" }
+        }
+    ],
+    // The stories are copies of Keycloakify's (scripts/sync-stories.mjs) and are not edited.
+    "ignorePatterns": [
+        "dist",
+        "dist_keycloak",
+        "storybook-static",
+        "src/kc.gen.tsx",
+        "src/login/pages/*.stories.tsx",
+        "tests/tmp"
+    ]
 }

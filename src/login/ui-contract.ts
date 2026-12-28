@@ -50,6 +50,7 @@ export type IconName =
     | "lock"
     | "mail"
     | "moon"
+    | "organization"
     | "phone"
     | "print"
     | "restart"
@@ -103,6 +104,8 @@ export type TextProps = {
 export type AlertProps = {
     id?: string;
     tone: Tone;
+    /** A short heading above the message. */
+    title?: ReactNode;
     children: ReactNode;
 };
 
@@ -115,6 +118,8 @@ export type ButtonProps = {
     name?: string;
     value?: string;
     form?: string;
+    /** Submit without the browser's own validation of the fields (a cancel button). */
+    formNoValidate?: boolean;
     disabled?: boolean;
     /** Take the full width of the container. */
     block?: boolean;
@@ -258,7 +263,12 @@ export type ChoiceInputProps = {
     /** Called with the new state: libraries do not agree on the event they pass. */
     onChange?: (checked: boolean) => void;
     onBlur?: () => void;
-    /** The label, clickable together with the box. */
+    /**
+     * The label, clickable together with the box.
+     *
+     * Radios that share a `name` are one group, as in HTML: choosing one releases the others,
+     * also when they are not controlled with `checked`.
+     */
     children: ReactNode;
 };
 
@@ -309,6 +319,7 @@ export type ChoiceButtonProps = {
     name?: string;
     value?: string;
     icon?: IconName;
+    disabled?: boolean;
     title: ReactNode;
     description?: ReactNode;
     onClick?: MouseEventHandler<HTMLElement>;
@@ -327,6 +338,8 @@ export type DescriptionListProps = {
 export type ItemListProps = {
     id?: string;
     ordered?: boolean;
+    /** No bullets or numbers: the items carry their own. */
+    plain?: boolean;
     className?: string;
     items: { key: string; id?: string; content: ReactNode }[];
 };

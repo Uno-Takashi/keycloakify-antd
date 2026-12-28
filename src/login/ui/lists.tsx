@@ -20,13 +20,16 @@ export function DescriptionList(props: DescriptionListProps) {
 }
 
 export function ItemList(props: ItemListProps) {
-    const { id, ordered = false, className, items } = props;
+    const { id, ordered = false, plain = false, className, items } = props;
 
     const ListTag = ordered ? "ol" : "ul";
 
     return (
         <Typography>
-            <ListTag id={id} className={["kc-list", className].filter(Boolean).join(" ")}>
+            <ListTag
+                id={id}
+                className={["kc-list", plain && "kc-list--plain", className].filter(Boolean).join(" ")}
+            >
                 {items.map(({ key, id: itemId, content }) => (
                     <li key={key} id={itemId}>
                         {content}

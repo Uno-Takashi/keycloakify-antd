@@ -5,6 +5,7 @@
 import { kcSanitize } from "keycloakify/lib/kcSanitize";
 import { useScript } from "keycloakify/login/pages/Login.useScript";
 import { useState } from "react";
+import { PasskeyLogin } from "../components/PasskeyLogin";
 import { SocialProviders } from "../components/SocialProviders";
 import { Button, Checkbox, Field, Link, PasswordInput, Stack, Text, TextInput } from "../ui";
 import type { PageProps } from "./PageProps";
@@ -162,32 +163,12 @@ export default function Login(props: PageProps<"login.ftl">) {
                     </form>
                 )}
                 {enableWebAuthnConditionalUI && (
-                    <>
-                        <form id="webauth" action={url.loginAction} method="post">
-                            <input type="hidden" id="clientDataJSON" name="clientDataJSON" />
-                            <input type="hidden" id="authenticatorData" name="authenticatorData" />
-                            <input type="hidden" id="signature" name="signature" />
-                            <input type="hidden" id="credentialId" name="credentialId" />
-                            <input type="hidden" id="userHandle" name="userHandle" />
-                            <input type="hidden" id="error" name="error" />
-                        </form>
-                        {authenticators !== undefined && authenticators.authenticators.length !== 0 && (
-                            <form id="authn_select">
-                                {authenticators.authenticators.map(authenticator => (
-                                    <input
-                                        key={authenticator.credentialId}
-                                        type="hidden"
-                                        name="authn_use_chk"
-                                        readOnly
-                                        value={authenticator.credentialId}
-                                    />
-                                ))}
-                            </form>
-                        )}
-                        <Button id={webAuthnButtonId} type="button" icon="key" block>
-                            {msg("passkey-doAuthenticate")}
-                        </Button>
-                    </>
+                    <PasskeyLogin
+                        buttonId={webAuthnButtonId}
+                        loginAction={url.loginAction}
+                        authenticators={authenticators}
+                        i18n={i18n}
+                    />
                 )}
             </Stack>
         </Template>

@@ -1,4 +1,4 @@
-import { Button as AntButton, Flex, Typography } from "antd";
+import { Button as AntButton, Flex, theme, Typography } from "antd";
 import type { ButtonProps, ChoiceButtonProps, IconButtonProps, LinkButtonProps } from "../ui-contract";
 import { Icon } from "./Icon";
 
@@ -17,6 +17,7 @@ export function Button(props: ButtonProps) {
         name,
         value,
         form,
+        formNoValidate,
         disabled,
         block,
         icon,
@@ -37,6 +38,7 @@ export function Button(props: ButtonProps) {
             name={name}
             value={value}
             form={form}
+            formNoValidate={formNoValidate}
             disabled={disabled}
             block={block}
             icon={icon === undefined ? undefined : <Icon name={icon} />}
@@ -88,7 +90,9 @@ export function IconButton(props: IconButtonProps) {
 }
 
 export function ChoiceButton(props: ChoiceButtonProps) {
-    const { id, type = "submit", name, value, icon, title, description, onClick } = props;
+    const { id, type = "submit", name, value, icon, disabled, title, description, onClick } = props;
+
+    const { token } = theme.useToken();
 
     return (
         <AntButton
@@ -96,6 +100,7 @@ export function ChoiceButton(props: ChoiceButtonProps) {
             htmlType={type}
             name={name}
             value={value}
+            disabled={disabled}
             block
             className="kc-choice"
             onClick={onClick}
@@ -105,7 +110,9 @@ export function ChoiceButton(props: ChoiceButtonProps) {
                 <span className="kc-choice__text">
                     <Typography.Text strong>{title}</Typography.Text>
                     {description !== undefined && (
-                        <Typography.Text type="secondary">{description}</Typography.Text>
+                        <Typography.Text style={{ color: token.colorTextSecondary }}>
+                            {description}
+                        </Typography.Text>
                     )}
                 </span>
                 <Icon name="chevronRight" />

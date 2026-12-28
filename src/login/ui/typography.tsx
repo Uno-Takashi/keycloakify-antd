@@ -23,7 +23,8 @@ export function Heading(props: HeadingProps) {
 const tones = {
     default: undefined,
     info: undefined,
-    muted: "secondary",
+    // Not Ant Design's `secondary`: its colour has too little contrast for small text (3.9:1).
+    muted: undefined,
     success: "success",
     warning: "warning",
     error: "danger"
@@ -40,7 +41,11 @@ export function Text(props: TextProps) {
         type: tones[tone],
         strong,
         "aria-live": live === true ? ("polite" as const) : undefined,
-        style: { fontSize: size === "sm" ? token.fontSizeSM : undefined, margin: 0 }
+        style: {
+            color: tone === "muted" ? token.colorTextSecondary : undefined,
+            fontSize: size === "sm" ? token.fontSizeSM : undefined,
+            margin: 0
+        }
     };
 
     if (as === "span") {

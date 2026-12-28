@@ -17,7 +17,7 @@ const header = `// Copied from keycloakify/stories/login/pages by scripts/sync-s
 
 await mkdir(targetDir, { recursive: true });
 
-const names = (await readdir(sourceDir)).filter(name => name.endsWith(".stories.tsx")).sort();
+const names = (await readdir(sourceDir)).filter(name => name.endsWith(".stories.tsx")).toSorted();
 
 for (const name of names) {
     const source = await readFile(join(sourceDir, name), "utf8");
@@ -33,4 +33,4 @@ for (const name of names) {
     await writeFile(join(targetDir, name), header + patched);
 }
 
-console.log(`${names.length} story files written to src/login/pages`);
+process.stdout.write(`${names.length} story files written to src/login/pages\n`);

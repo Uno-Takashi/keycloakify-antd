@@ -7,7 +7,8 @@ import {
     theme,
     Typography
 } from "antd";
-import { useState } from "react";
+import type { CheckboxRef } from "antd";
+import { useEffect, useRef, useState } from "react";
 import type {
     ChoiceInputProps,
     FieldProps,
@@ -53,10 +54,9 @@ export function Field(props: FieldProps) {
             {helpBefore !== undefined && (
                 <Typography.Text
                     id={helpBeforeId}
-                    type="secondary"
                     className="kc-field__message"
                     aria-live="polite"
-                    style={{ marginTop: 0, marginBottom: 4 }}
+                    style={{ color: token.colorTextSecondary, marginTop: 0, marginBottom: 4 }}
                 >
                     {helpBefore}
                 </Typography.Text>
@@ -70,9 +70,9 @@ export function Field(props: FieldProps) {
             {helpAfter !== undefined && (
                 <Typography.Text
                     id={helpAfterId}
-                    type="secondary"
                     className="kc-field__message"
                     aria-live="polite"
+                    style={{ color: token.colorTextSecondary }}
                 >
                     {helpAfter}
                 </Typography.Text>
@@ -119,7 +119,12 @@ export function PasswordInput(props: PasswordInputProps) {
                     aria-label={isRevealed ? hideLabel : showLabel}
                     aria-controls={rest.id}
                     aria-pressed={isRevealed}
-                    onClick={() => setIsRevealed(current => !current)}
+                    onClick={event => {
+                        // Ant Design moves the focus into the field when its frame is clicked;
+                        // somebody using the keyboard would lose their place.
+                        event.stopPropagation();
+                        setIsRevealed(current => !current);
+                    }}
                 />
             }
         />
@@ -186,12 +191,31 @@ export function Select(props: SelectProps) {
     );
 }
 
+/**
+ * Ant Design reserves `value` for its checkbox groups and warns about it elsewhere,
+ * but the browser needs the attribute to post the box: it is set on the element itself.
+ */
+function useNativeValue(value: string | undefined) {
+    const ref = useRef<CheckboxRef>(null);
+
+    useEffect(() => {
+        if (value !== undefined) {
+            ref.current?.input?.setAttribute("value", value);
+        }
+    }, [value]);
+
+    return ref;
+}
+
 export function Checkbox(props: ChoiceInputProps) {
-    const { invalid = false, onChange, onBlur, children, ...rest } = props;
+    const { invalid = false, value, onChange, onBlur, children, ...rest } = props;
+
+    const ref = useNativeValue(value);
 
     return (
         <AntCheckbox
             {...rest}
+            ref={ref}
             aria-invalid={invalid ? true : undefined}
             onChange={event => onChange?.(event.target.checked)}
             onBlur={onBlur}
@@ -201,14 +225,69 @@ export function Checkbox(props: ChoiceInputProps) {
     );
 }
 
+/**
+ * Ant Design keeps the state of a radio in the component. In a group that is only held
+ * together by a shared `name`, the browser releases the other radios without telling them,
+ * so each radio listens for changes in its group.
+ */
 export function Radio(props: ChoiceInputProps) {
-    const { invalid = false, onChange, onBlur, children, ...rest } = props;
+    const {
+        invalid = false,
+        value,
+        name,
+        checked,
+        defaultChecked,
+        onChange,
+        onBlur,
+        children,
+        ...rest
+    } = props;
+
+    const ref = useNativeValue(value);
+
+    const [isCheckedInternally, setIsCheckedInternally] = useState(defaultChecked ?? false);
+
+    const isControlled = checked !== undefined;
+
+    useEffect(() => {
+        if (isControlled || name === undefined) {
+            return;
+        }
+
+        const follow = (event: Event) => {
+            const own = ref.current?.input;
+            const changed = event.target;
+
+            if (
+                own !== null &&
+                own !== undefined &&
+                changed instanceof HTMLInputElement &&
+                changed !== own &&
+                changed.type === "radio" &&
+                changed.name === name &&
+                changed.form === own.form &&
+                changed.checked
+            ) {
+                setIsCheckedInternally(false);
+            }
+        };
+
+        document.addEventListener("change", follow);
+
+        return () => document.removeEventListener("change", follow);
+    }, [isControlled, name, ref]);
 
     return (
         <AntRadio
             {...rest}
+            ref={ref}
+            name={name}
+            checked={isControlled ? checked : isCheckedInternally}
             aria-invalid={invalid ? true : undefined}
-            onChange={event => onChange?.(event.target.checked)}
+            onChange={event => {
+                setIsCheckedInternally(event.target.checked);
+                onChange?.(event.target.checked);
+            }}
             onBlur={onBlur}
         >
             {children}

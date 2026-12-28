@@ -1,6 +1,7 @@
 import { kcSanitize } from "keycloakify/lib/kcSanitize";
 import { useInitialize } from "keycloakify/login/Template.useInitialize";
 import { useEffect } from "react";
+import { readDirection } from "./direction";
 import type { TemplateProps } from "./TemplateProps";
 import { useTheme } from "./theme-context";
 import {
@@ -43,9 +44,12 @@ export default function Template(props: TemplateProps) {
         document.title = documentTitle ?? msgStr("loginTitle", realmName);
     }, [documentTitle, msgStr, realmName]);
 
+    const direction = readDirection(kcContext.locale);
+
     useEffect(() => {
         document.documentElement.lang = currentLanguage.languageTag;
-    }, [currentLanguage.languageTag]);
+        document.documentElement.dir = direction;
+    }, [currentLanguage.languageTag, direction]);
 
     // Loads the scripts Keycloak asks for and watches the session. No stylesheet of the
     // default theme is loaded: every style comes from the component library.
@@ -117,8 +121,9 @@ export default function Template(props: TemplateProps) {
                                 </Link>
                             </Stack>
                         ) : (
+                            // A page without a title of its own still needs the heading of the page.
                             <Heading id="kc-page-title" level={1}>
-                                {headerNode}
+                                {headerNode ?? msgStr("loginTitle", realmName)}
                             </Heading>
                         )}
                         {displayRequiredFields && (
