@@ -8,7 +8,7 @@ import {
     Typography
 } from "antd";
 import type { CheckboxRef } from "antd";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import type {
     ChoiceInputProps,
     FieldProps,
@@ -38,10 +38,19 @@ export function Field(props: FieldProps) {
 
     const LabelTag = htmlFor === undefined ? "span" : "label";
 
+    // Several controls under one label are a group that the label names.
+    const isGroup = htmlFor === undefined && label !== undefined;
+    const labelId = useId();
+
     return (
-        <div className="kc-field" hidden={hidden}>
+        <div
+            className="kc-field"
+            hidden={hidden}
+            role={isGroup ? "group" : undefined}
+            aria-labelledby={isGroup ? labelId : undefined}
+        >
             {label !== undefined && (
-                <LabelTag className="kc-field__label" htmlFor={htmlFor}>
+                <LabelTag className="kc-field__label" htmlFor={htmlFor} id={isGroup ? labelId : undefined}>
                     {label}
                     {required && (
                         <span aria-hidden="true" style={{ color: token.colorError }}>
