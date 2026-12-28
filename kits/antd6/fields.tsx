@@ -16,7 +16,7 @@ import type {
     SelectProps,
     TextareaProps,
     TextInputProps
-} from "../ui-contract";
+} from "../../src/login/ui-contract";
 import { Icon } from "./Icon";
 
 export function Field(props: FieldProps) {

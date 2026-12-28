@@ -1,5 +1,5 @@
 import { theme, Typography } from "antd";
-import type { CodeBlockProps, HeadingProps, LinkProps, TextProps } from "../ui-contract";
+import type { CodeBlockProps, HeadingProps, LinkProps, TextProps } from "../../src/login/ui-contract";
 
 /** The page is a small card: a first-level heading as large as Ant Design's would not fit. */
 const headingSizes = { 1: "fontSizeHeading3", 2: "fontSizeHeading4", 3: "fontSizeHeading5" } as const;

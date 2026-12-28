@@ -1,5 +1,5 @@
 import { App, ConfigProvider, theme } from "antd";
-import type { ThemeRootProps } from "../ui-contract";
+import type { ThemeRootProps } from "../../src/login/ui-contract";
 
 export function ThemeRoot(props: ThemeRootProps) {
     const { settings, scheme, direction, children } = props;

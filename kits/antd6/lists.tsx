@@ -1,5 +1,5 @@
 import { Descriptions, Typography } from "antd";
-import type { DescriptionListProps, ItemListProps } from "../ui-contract";
+import type { DescriptionListProps, ItemListProps } from "../../src/login/ui-contract";
 
 export function DescriptionList(props: DescriptionListProps) {
     const { id, items } = props;

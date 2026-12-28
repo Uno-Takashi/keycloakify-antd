@@ -1,5 +1,5 @@
 import { Alert as AntAlert, Flex, Spin } from "antd";
-import type { AlertProps, SpinnerProps } from "../ui-contract";
+import type { AlertProps, SpinnerProps } from "../../src/login/ui-contract";
 
 export function Alert(props: AlertProps) {
     const { id, tone, title, children } = props;

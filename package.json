@@ -5,6 +5,9 @@
     "description": "Keycloak login theme built with Ant Design and Keycloakify",
     "license": "MIT",
     "type": "module",
+    "imports": {
+        "#ui": "./kits/antd6/index.ts"
+    },
     "scripts": {
         "dev": "vite",
         "build": "tsc && vite build",
@@ -22,11 +25,9 @@
         "screenshots": "node scripts/screenshots.mjs"
     },
     "dependencies": {
-        "@ant-design/icons": "^6.3.4",
-        "antd": "^6.7.5",
         "keycloakify": "^11.16.8",
-        "react": "^19.3.1",
-        "react-dom": "^19.3.1",
+        "react": "catalog:",
+        "react-dom": "catalog:",
         "simple-icons": "^16.42.0"
     },
     "devDependencies": {
