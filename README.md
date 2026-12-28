@@ -7,12 +7,12 @@ All 38 pages a user can meet while signing in — login, registration, password 
 consent, account linking — are drawn with Ant Design 6 components. No stylesheet of Keycloak's default theme is
 loaded. Works in Chrome, Firefox and Safari.
 
-| Light | Dark, with an error |
-| --- | --- |
+| Light                                                                                       | Dark, with an error                                                                     |
+| ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | ![The login page in the light scheme, with identity providers](docs/images/login-light.png) | ![The login page in the dark scheme, with a wrong password](docs/images/login-dark.png) |
 
-| Split layout with a picture and another primary colour | On a phone |
-| --- | --- |
+| Split layout with a picture and another primary colour                       | On a phone                                                              |
+| ---------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
 | ![The login form on the left, a picture on the right](docs/images/split.png) | ![The registration page at phone width](docs/images/register-phone.png) |
 
 - **Keycloak stays Keycloak.** Every page posts the same data, with the same element ids, as the default theme;
