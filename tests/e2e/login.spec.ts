@@ -4,6 +4,7 @@
  * of the component library.
  */
 import { expect, test } from "@playwright/test";
+import { library } from "../library.ts";
 import { expectSignedIn, isDark, loginUrl, totp, violations } from "./support.ts";
 
 test.beforeEach(async ({ page, baseURL }) => {
@@ -210,13 +211,16 @@ test("fits a narrow phone without scrolling sideways", async ({ page }) => {
 });
 
 for (const colorScheme of ["light", "dark"] as const) {
-    test(`has no accessibility violation other than the contrast of Ant Design's blue (${colorScheme})`, async ({
+    // docs/limits.md: where the library's own colours have too little contrast, the pages are
+    // checked for everything else here, and for contrast in settings.spec.ts.
+    const withContrast = library.paletteHasEnoughContrast[colorScheme];
+
+    test(`has no accessibility violation${withContrast ? "" : " other than the contrast of the library's colours"} (${colorScheme})`, async ({
         page
     }) => {
         await page.emulateMedia({ colorScheme });
 
-        // docs/limits.md: the primary colour of Ant Design, unchanged, is below 4.5:1.
-        const check = async () => expect(await violations(page, { withContrast: false })).toEqual([]);
+        const check = async () => expect(await violations(page, { withContrast })).toEqual([]);
 
         await check();
 

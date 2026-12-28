@@ -10,6 +10,7 @@ export function PageShell(props: PageShellProps) {
     return (
         <div
             className="kc-shell"
+            data-kc-page=""
             data-layout={settings.layout}
             style={{ background: token.colorBgLayout, color: token.colorText }}
         >
@@ -25,6 +26,7 @@ export function PageShell(props: PageShellProps) {
             {settings.layout === "split" && settings.sideImageUrl !== undefined && (
                 <div
                     className="kc-shell__side"
+                    data-kc-side-image=""
                     aria-hidden="true"
                     style={{ backgroundImage: `url(${JSON.stringify(settings.sideImageUrl)})` }}
                 />

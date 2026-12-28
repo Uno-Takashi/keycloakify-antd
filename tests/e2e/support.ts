@@ -60,9 +60,9 @@ export function totp(secret: string, now = Date.now()): string {
     return code.toString().padStart(6, "0");
 }
 
-/** Runs in the page: whether the background around the card is dark. */
+/** Runs in the page: whether the background of the page (`data-kc-page`) is dark. */
 export function isDark(): boolean {
-    const shell = document.querySelector("main")?.parentElement?.parentElement ?? document.body;
+    const shell = document.querySelector("[data-kc-page]") ?? document.body;
     const [red = 255, green = 255, blue = 255] = (
         getComputedStyle(shell).backgroundColor.match(/[\d.]+/g) ?? []
     ).map(Number);

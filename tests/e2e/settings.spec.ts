@@ -4,7 +4,8 @@
  */
 import { expect, test } from "@playwright/test";
 import { configuredKeycloakPort } from "../../playwright.config.ts";
-import { configuredPrimaryColor, servers } from "./keycloak.ts";
+import { library } from "../library.ts";
+import { servers } from "./keycloak.ts";
 import { isDark, loginUrl, violations } from "./support.ts";
 
 const baseURL = `http://localhost:${configuredKeycloakPort}`;
@@ -27,11 +28,11 @@ test("the primary colour and the radius are the administrator's", async ({ page 
 
     const login = page.locator("#kc-login");
 
-    await expect(login).toHaveCSS("background-color", rgb(configuredPrimaryColor));
+    await expect(login).toHaveCSS("background-color", rgb(library.configuredPrimaryColor));
     await expect(login).toHaveCSS("border-radius", `${servers.configured.env.LOGIN_THEME_RADIUS}px`);
     await expect(page.getByRole("link", { name: "Register" })).toHaveCSS(
         "color",
-        rgb(configuredPrimaryColor)
+        rgb(library.configuredPrimaryColor)
     );
 });
 
@@ -48,7 +49,7 @@ test("the logo replaces the realm's name, with one for each colour scheme", asyn
 });
 
 test("the split layout shows the picture beside the form on a wide screen only", async ({ page }) => {
-    const picture = page.locator('[data-layout="split"] > [aria-hidden="true"]');
+    const picture = page.locator("[data-kc-side-image]");
 
     await page.setViewportSize({ width: 1280, height: 800 });
     await expect(picture).toBeVisible();

@@ -67,6 +67,11 @@ export type ThemeRootProps = {
     children: ReactNode;
 };
 
+/**
+ * The outermost element carries `data-kc-page` and paints the background of the page.
+ * In the `split` layout the picture is an element with `data-kc-side-image`, hidden from
+ * assistive technology and shown on wide screens only.
+ */
 export type PageShellProps = {
     settings: ThemeSettings;
     scheme: ColorScheme;
@@ -101,6 +106,7 @@ export type TextProps = {
     children: ReactNode;
 };
 
+/** Rendered with `role="alert"`. */
 export type AlertProps = {
     id?: string;
     tone: Tone;
@@ -305,6 +311,10 @@ export type IconButtonProps = {
     onClick?: MouseEventHandler<HTMLElement>;
 };
 
+/**
+ * The control that opens the menu has the id `kc-current-locale-link`; the entries are links
+ * with `role="menuitem"` and the ids `language-1`, `language-2`, ... inside a `role="menu"`.
+ */
 export type LocaleMenuProps = {
     /** Accessible name of the menu ("Languages"). */
     label: string;

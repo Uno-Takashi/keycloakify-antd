@@ -38,7 +38,7 @@ function posted(form: HTMLFormElement, submitter?: HTMLElement): string[] {
 
 describe("Button", () => {
     test("posts its name and value when it submits the form, and only then", async () => {
-        const onSubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
+        const onSubmit = vi.fn<(event: SubmitEvent) => void>(event => event.preventDefault());
 
         renderInTheme(
             <form aria-label="form" ref={form => form?.addEventListener("submit", onSubmit)}>
@@ -196,7 +196,7 @@ describe("Field and inputs", () => {
     });
 
     test("a checkbox posts its value when checked and tells the page about changes", async () => {
-        const onChange = vi.fn();
+        const onChange = vi.fn<(checked: boolean) => void>();
 
         renderInTheme(
             <form aria-label="form">

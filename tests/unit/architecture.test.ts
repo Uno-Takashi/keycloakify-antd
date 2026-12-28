@@ -2,6 +2,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { describe, expect, test } from "vitest";
+import { library } from "../library.ts";
 
 const loginDir = join(import.meta.dirname, "../../src/login");
 
@@ -38,9 +39,7 @@ function importsOf(source: string): string[] {
 
 describe("the component library has one door", () => {
     test.each(outsideUi.map(file => [file.path, file] as const))("%s does not import it", (_path, file) => {
-        const forbidden = importsOf(file.source).filter(
-            name => name === "antd" || name.startsWith("antd/") || name.startsWith("@ant-design/")
-        );
+        const forbidden = importsOf(file.source).filter(name => library.packages.test(name));
 
         expect(forbidden).toEqual([]);
     });

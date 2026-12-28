@@ -47,10 +47,25 @@ async function describeRendered(
 
     // The page and its translations are loaded lazily.
     await waitFor(() => expect(container.querySelector("#kc-page-title, #kc-username")).not.toBeNull());
-    // Effects that change the page once more (the user profile form) have run after this.
-    await new Promise(resolve => setTimeout(resolve, 0));
 
-    const signature = describePage(container, options);
+    // Effects change the page once more (the user profile form, scripts that show a part):
+    // the page is described when two looks in a row see the same.
+    let previous = "";
+    let signature = describePage(container, options);
+
+    await waitFor(
+        () => {
+            signature = describePage(container, options);
+
+            const current = JSON.stringify(signature);
+            const isSettled = current === previous;
+
+            previous = current;
+
+            expect(isSettled).toBe(true);
+        },
+        { interval: 20 }
+    );
 
     unmount();
 

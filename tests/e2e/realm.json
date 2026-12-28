@@ -2,7 +2,6 @@
     "realm": "e2e",
     "displayName": "Example Realm",
     "enabled": true,
-    "loginTheme": "antd",
     "registrationAllowed": true,
     "resetPasswordAllowed": true,
     "rememberMe": true,
