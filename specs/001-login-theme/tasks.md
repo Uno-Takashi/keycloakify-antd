@@ -29,8 +29,8 @@
 
 - [x] T030 Storybook 11 with every story; `scripts/screenshots.mjs`
 - [x] T031 Review of all pages, light and dark, 480 px
-- [ ] T032 Review at 1280 px with the split layout and a real logo
-- [ ] T033 Pictures in the README
+- [x] T032 Review at 1280 px with the split layout and a real logo
+- [x] T033 Pictures in the README
 
 ## Phase 5 — Hand-over
 
