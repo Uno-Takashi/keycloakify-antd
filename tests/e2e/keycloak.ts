@@ -13,7 +13,7 @@ export type Server = {
     env: Record<string, string>;
 };
 
-const containerPrefix = process.env["E2E_KEYCLOAK_CONTAINER"] ?? "keycloakify-theme-e2e";
+const containerPrefix = process.env["E2E_KEYCLOAK_CONTAINER"] ?? `keycloakify-${library.themeName}-e2e`;
 
 export const servers = {
     /** No setting at all: the theme as it comes. */

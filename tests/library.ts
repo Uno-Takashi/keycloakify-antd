@@ -8,6 +8,12 @@ export const library = {
     /** The name of the theme in Keycloak, as in `vite.config.ts`. */
     themeName: "antd",
 
+    /**
+     * Where the first Keycloak of the end-to-end tests listens (the second one on the next
+     * port). Each theme of the family has its own, so that their tests can run side by side.
+     */
+    e2ePort: 18080,
+
     /** Packages only `src/login/ui/` may import. */
     packages: /^(antd|@ant-design\/)/,
 

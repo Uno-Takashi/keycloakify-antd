@@ -53,7 +53,7 @@ node tests/e2e/servers.ts down
 ```
 
 While the servers are up the theme can be looked at in a browser: <http://localhost:18080/realms/e2e/account/>
-(users `alice` / `correct horse`).
+(user `alice`, password `correct horse`). The port is `e2ePort` in `tests/library.ts`.
 
 ## Updating Keycloakify
 

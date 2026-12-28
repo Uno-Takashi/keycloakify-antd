@@ -1,10 +1,11 @@
 import { defineConfig, devices } from "@playwright/test";
+import { library } from "./tests/library.ts";
 
 /**
  * Where the two Keycloak servers of the end-to-end tests listen, see `tests/e2e/keycloak.ts`:
  * one as it comes, one with the theme's settings in its environment.
  */
-export const keycloakPort = Number(process.env["E2E_KEYCLOAK_PORT"] ?? 18080);
+export const keycloakPort = Number(process.env["E2E_KEYCLOAK_PORT"] ?? library.e2ePort);
 export const configuredKeycloakPort = keycloakPort + 1;
 
 export default defineConfig({
